@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dormito-Sites</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #2d5589;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 40px;
+      font-weight: bold;
+      color: #f6f4f4;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(195, 177, 145, 0.912);
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0 60px;
+      background: url(../background.jpg);
+      background-size: cover;
+      margin-top: 60px;
+    }
+
+    .hero-content {
+      width: 50%;
+      padding: 20px;
+      background-color: rgba(195, 177, 145, 0.912);
+      border-radius: 10PX;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .hero-image {
+      width: 50%;
+      padding: 20px;
+    }
+
+    /* Packages Section */
+    .packages {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 50px;
+    }
+
+    .package-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .package {
+      flex: 1;
+      min-width: 250px;
+      background-color: #f5f2f2;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      transition: transform 0.3s;
+    }
+
+    .package:hover {
+      transform: translateY(-10px);
+    }
+
+    .package h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .package p {
+      font-size: 18px;
+      color: rgba(195, 177, 145, 0.912);
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .package-btn {
+      background-color: #e29e38;
+      color: rgb(29, 28, 28);
+      padding: 10px 25px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .package-btn:hover {
+      background-color:rgba(195, 177, 145, 0.912);
+    }
+
+    /* Services Section */
+    .services {
+      padding: 80px 0;
+      background-color: #f8f9fa;
+      text-align: center;
+    }
+
+    .services-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .service {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .service h3 {
+      font-size: 24px;
+      margin: 20px 0;
+    }
+
+    .chat-btn {
+      background-color: #e29e38;
+      color: #0e0d0d;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.3s;
+    }
+
+    .chat-btn:hover {
+      background-color: #fbfafa;
+    }
+    
+    /* Rooms Section */
+    .rooms {
+      padding: 100px 0 80px;
+      background: url(../background.jpg);
+      background-size: cover;
+    }
+    
+    .rooms-title {
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 50px;
+      background-color: rgba(195, 177, 145, 0.912);
+      border-radius: 10PX;
+    }
+    
+    .rooms-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .room-card {
+      flex: 1;
+      min-width: 300px;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+    
+    .room-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .room-header {
+      background-color: #2d5589;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .room-header span {
+      font-size: 50px;
+      color: white;
+    }
+    
+    .room-content {
+      padding: 20px;
+    }
+    
+    .room-content h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    
+    .room-content > p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+    
+    .room-features {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    
+    .room-features li {
+      padding: 5px 0;
+      color: #666;
+    }
+    
+    .room-features li:before {
+      content: "•";
+      color: #e29e38;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+    
+    .room-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .room-price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2d5589;
+    }
+    
+    .book-btn {
+      background-color: #e29e38;
+      color: #0e0d0d;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    
+    .book-btn:hover {
+      background-color: rgba(195, 177, 145, 0.912);
+      color: white;
+    }
+    
+    /* Residents Section */
+    .residents {
+      padding: 100px 0 80px;
+      background: url(../background.jpg);
+      background-size: cover;
+    }
+    
+    .residents-title {
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 50px;
+      background-color: rgba(195, 177, 145, 0.912);
+      border-radius: 10PX;
+    }
+    
+    .residents-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+    
+    .resident-card {
+      flex: 1;
+      min-width: 300px;
+      background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+    
+    .resident-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .resident-card {
+      background-color: #e3cb87;
+    }
+    
+    .resident-card {
+      background-color: #e3cb87;
+    }
+    
+    .resident-card {
+      background-color: #e3cb87;
+    }
+    
+    .resident-icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .resident-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    
+    .resident-card p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+    
+    .resident-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    
+    .resident-btn {
+      background-color: #e29e38;
+      color: white;
+    }
+    
+    .resident-btn:hover {
+      background-color: rgb(242, 178, 68);
+    }
+    
+    .resident-btn {
+      background-color: #2d5589;
+      color: white;
+    }
+    
+    .resident-btn:hover {
+      background-color: rgba(195, 177, 145, 0.912);
+    }
+    
+    .resident-btn {
+      background-color: #2d5589;
+      color: white;
+    }
+    
+    .resident-btn {
+      background-color: #e29e38;
+    }
+    
+    /* Events Section */
+    .events {
+      margin-top: 50px;
+    }
+    
+    .events-title {
+      font-size: 30px;
+      text-align: center;
+      margin-bottom: 30px;
+      background-color: rgba(195, 177, 145, 0.912);
+      border-radius: 10PX;
+    }
+    
+    .events-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .event-card {
+      flex: 1;
+      min-width: 400px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .event-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .event-icon {
+      font-size: 30px;
+      margin-right: 15px;
+    }
+    
+    .event-header h4 {
+      font-size: 20px;
+      color: #333;
+    }
+    
+    .event-date {
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .event-description {
+      color: #666;
+      line-height: 1.6;
+    }
+    
+    /* Contact Section */
+    .contact {
+      padding: 100px 0 80px;
+      background: url(../background.jpg);
+      background-size: cover;
+    }
+    
+    .contact-title {
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 50px;
+      background-color: rgba(195, 177, 145, 0.912);
+      border-radius: 10PX;
+    }
+    
+    .contact-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    
+    .contact-form-container {
+      flex: 1;
+      min-width: 400px;
+      background-color: rgba(195, 177, 145, 0.912);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-form-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: #2d5589;
+    }
+    
+    .form-textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      resize: vertical;
+      min-height: 120px;
+    }
+    
+    .form-textarea:focus {
+      outline: none;
+      border-color: #2d5589;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      background-color: #2d5589;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    
+    .submit-btn:hover {
+      background-color: rgb(242, 178, 68);
+    }
+    
+    .contact-info-container {
+      flex: 1;
+      min-width: 400px;
+    }
+    
+    .contact-info-card {
+      background-color:rgba(195, 177, 145, 0.912);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+    
+    .contact-info-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .contact-info-icon {
+      font-size: 24px;
+      margin-right: 15px;
+      width: 30px;
+      text-align: center;
+    }
+    
+    .contact-info-content h4 {
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    
+    .contact-info-content p {
+      color: #666;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-content,
+      .hero-image {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .package-container,
+      .services-container,
+      .rooms-container,
+      .residents-container,
+      .events-container,
+      .contact-container {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .room-card,
+      .resident-card,
+      .event-card,
+      .contact-form-container,
+      .contact-info-container {
+        min-width: 100%;
+      }
+    }
+    
+    /* Modern Footer */
+    .modern-footer {
+      background-color: #2d5589;
+      padding: 30px 0;
+      text-align: center;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .footer-social {
+      margin-bottom: 20px;
+    }
+
+    .social-icon {
+      display: inline-block;
+      margin: 0 10px;
+      background-color: #444;
+      color: white;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      transition: background-color 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background-color: #48e8f3;
+      color: white;
+    }
+
+    .footer-text span {
+      color: white;
+      font-weight: bold;
+    }
+    
+    /* Hidden class for page navigation */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-container">
+      <div class="logo">D o r m i - S i t e s</div>
+      <ul class="nav-links">
+        <li><a href="#home" class="package-btn">Home</a></li>
+        <li><a href="#rooms" class="package-btn">Rooms</a></li>
+        <li><a href="#residents" class="package-btn">Residents</a></li>
+        <li><a href="#contact" class="package-btn">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <section class="hero" id="home">
+    <div class="container" style="display: flex; align-items: center; flex-wrap: wrap;">
+      <div class="hero-content">
+        <h1>Your Home Away From Home.</h1>
+        <p>Experience comfortable, safe, and affordable living with modern amenities and a vibrant community atmosphere.</p>
+      </div>
+      <div class="hero-image">
+        <img src=../LOGOv3.jpg alt= "Dormitory" style="width: 100%; border-radius: 10px;">
+      </div>
+    </div>
+  </section>
+  
+  <!-- Rooms Section -->
+  <section id="rooms" class="rooms hidden">
+    <div class="container">
+      <h2 class="rooms-title">Our Room Options</h2>
+      <div class="rooms-container">
+        <!-- Single Room -->
+        <div class="room-card">
+          <div class="room-content">
+            <h3>Single Bed</h3>
+            <p>Perfect for students who prefer privacy and quiet study time.</p>
+            <ul class="room-features">
+              <li>Private Bathroom</li>
+              <li>Study Desk & Chair</li>
+              <li>Built-in Wardrobe</li>
+              <li>Mini Refrigerator</li>
+            </ul>
+            <div class="room-footer">
+              <span class="room-price">P600/monthly</span>
+              <button class="book-btn" onclick="bookRoom('Single Bed')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Double Room -->
+        <div class="room-card">
+          <div class="room-content">
+            <h3>Double Bed</h3>
+            <p>Share with a roommate and build lasting friendships.</p>
+            <ul class="room-features">
+              <li>Shared bathroom</li>
+              <li>Two study desks</li>
+              <li>Individual wardrobes</li>
+              <li>Shared mini fridge</li>
+            </ul>
+            <div class="room-footer">
+              <span class="room-price">P1200/monthly</span>
+              <button class="book-btn" onclick="bookRoom('Double Bed')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suite -->
+        <div class="room-card">
+          <div class="room-content">
+            <h3>Suite</h3>
+            <p>Premium accommodation with living area.</p>
+            <ul class="room-features">
+              <li>Private bathroom</li>
+              <li>Living area</li>
+              <li>Kitchen Area</li>
+              <li>Premium furnishing</li>
+            </ul>
+            <div class="room-footer">
+              <span class="room-price">P1300/monthly</span>
+              <button class="book-btn" onclick="bookRoom('Suite')">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Residents Section -->
+  <section id="residents" class="residents hidden">
+    <div class="container">
+      <h2 class="residents-title">Resident Portal</h2>
+      <div class="residents-container">
+        <div class="resident-card blue">
+          <h3>Pay Rent Online</h3>
+          <p>Convenient online payment system</p>
+          <button class="resident-btn blue" onclick="payRent()">Pay Now</button>
+        </div>
+        
+        <div class="resident-card green">
+          <h3>Maintenance Request</h3>
+          <p>Report issues and track repairs</p>
+          <button class="resident-btn green" onclick="submitMaintenance()">Submit Request</button>
+        </div>
+        
+        <div class="resident-card purple">
+          <h3>Study Time</h3>
+          <p>Reserve study rooms and facilities</p>
+          <button class="resident-btn purple" onclick="bookAmenity()">Book Now</button>
+        </div>
+      </div>
+
+      <!-- Resident Events -->
+      <div class="events">
+        <h3 class="events-title">Upcoming Events</h3>
+        <div class="events-container">
+          <div class="event-card">
+            <div class="event-header">
+              <div>
+                <h4>Welcome Back Party To All Freshies</h4>
+                <p class="event-date">December 1, 2025 - 7:00 PM</p>
+              </div>
+            </div>
+            <p class="event-description">Join us for raffle, games, and meet your fellow residents!</p>
+          </div>
+          
+          <div class="event-card">
+            <div class="event-header">
+              <div>
+                <h4>Study Group Session</h4>
+                <p class="event-date">March 20, 2024 - 6:00 PM</p>
+              </div>
+            </div>
+            <p class="event-description">Quiz-Bee challenge, free review for prelim, midterm, pre-final and finals preparations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact Section -->
+  <section id="contact" class="contact hidden">
+    <div class="container">
+      <h2 class="contact-title">Contact Us</h2>
+      <div class="contact-container">
+        <!-- Contact Form -->
+        <div class="contact-form-container">
+          <h3 class="contact-form-title">Send us a Message</h3>
+          <form id="contactForm" onsubmit="submitContactForm(event)">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" id="contactName" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" id="contactEmail" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="tel" id="contactPhone" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea id="contactMessage" class="form-textarea" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-info-container">
+          <div class="contact-info-card">
+            <h3 class="contact-info-title">For more inquiries:</h3>
+            <div class="contact-info-item">
+              <div class="contact-info-content">
+                <h4>Address</h4>
+                <p>ICST - Malitbog Bongabong<br>Oriental Mindoro, 5211</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-content">
+                <h4>Phone</h4>
+                <p>(0967-082-8960)</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-content">
+                <h4>Email</h4>
+                <p>ICST@campusdorms.edu</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-content">
+                <h4>Office Hours</h4>
+                <p>Mon-Fri: 9AM-6PM<br>Sat-Sun: 10AM-4PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="modern-footer">
+    <div class="footer-social">
+      <a href="https://www.facebook.com/share/1NU8gqjGDa/?mibextid=wwXIfr" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/rhemnastics?igsh=dGxkMG5sNWhvcWEx&utm_source=qr" class="social-icon"><i class="fab fa-instagram"></i></a>
+      <a href="https://x.com/gonzalborhem?s=21" class="social-icon"><i class="fab fa-twitter"></i></a>
+    </div>
+    <div class="footer-text">
+      © 2025 Campus Dorms. | All rights reserved. | This website is for project purposes only.
+    </div>
+  </footer>
+
+  <script>
+    // Function to handle room booking
+    function bookRoom(roomType) {
+      alert(`You've selected the ${roomType} room. Booking functionality would be implemented here.`);
+      // In a real application, this would redirect to a booking form or open a modal
+    }
+    
+    // Residents section functions
+    function payRent() {
+      alert("Rent payment portal would open here.");
+    }
+    
+    function submitMaintenance() {
+      alert("Maintenance request form would open here.");
+    }
+    
+    function bookAmenity() {
+      alert("Amenity booking system would open here.");
+    }
+    
+    // Contact form function
+    function submitContactForm(event) {
+      event.preventDefault();
+      
+      // Get form values
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const phone = document.getElementById('contactPhone').value;
+      const message = document.getElementById('contactMessage').value;
+      
+      // In a real application, you would send this data to a server
+      alert(`Thank you for your message, ${name}!
+      We will contact you at ${email} after 5 minutes.`);
+      
+      // Reset form
+      document.getElementById('contactForm').reset();
+    }
+    
+    // Simple page navigation
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        
+        // Hide all sections
+        document.querySelectorAll('section').forEach(section => {
+          section.classList.add('hidden');
+        });
+        
+        // Show target section
+        document.getElementById(targetId).classList.remove('hidden');
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+      });
+    });
+  </script>
+</body>
+</html>
